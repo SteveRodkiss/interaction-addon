@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://xvirvni0l0oy"]
+
+[ext_resource type="Script" uid="uid://b443tdq72xpx0" path="res://addons/srcoder_interaction_system/assets/scripts/mouse_lock.gd" id="1_g4cg0"]
+
+[node name="MouseLock" type="Node"]
+script = ExtResource("1_g4cg0")

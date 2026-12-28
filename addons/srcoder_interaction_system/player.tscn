@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dy26xc485fhld"]
 
-[ext_resource type="Script" uid="uid://gttbhl5842ft" path="res://addons/srcoder_fps_controller/assets/scripts/player.gd" id="1_f6swd"]
+[ext_resource type="Script" uid="uid://gttbhl5842ft" path="res://addons/srcoder_interaction_system/assets/scripts/player.gd" id="1_su24h"]
+[ext_resource type="Script" uid="uid://cf6sveeb7em2m" path="res://addons/srcoder_interaction_system/assets/scripts/interactor_3d.gd" id="2_su24h"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t1ug6"]
 
@@ -13,7 +14,7 @@ material = SubResource("StandardMaterial3D_t1ug6")
 
 [node name="Player" type="CharacterBody3D" unique_id=378155508]
 physics_interpolation_mode = 1
-script = ExtResource("1_f6swd")
+script = ExtResource("1_su24h")
 
 [node name="PlayerMesh" type="MeshInstance3D" parent="." unique_id=851675987]
 gi_mode = 0
@@ -27,3 +28,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49559, 0)
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1792702261]
 attributes = SubResource("CameraAttributesPractical_bj7hy")
+
+[node name="Interactor3D" type="RayCast3D" parent="CameraPivot" unique_id=2127637760]
+target_position = Vector3(0, 0, -5)
+collision_mask = 17
+collide_with_areas = true
+script = ExtResource("2_su24h")
