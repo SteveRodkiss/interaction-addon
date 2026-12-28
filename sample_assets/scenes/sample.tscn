@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://be32qv36iq5ta"]
+
+[ext_resource type="Material" uid="uid://x8mka4gunbg7" path="res://sample_assets/materials/grid.material" id="1_114ib"]
+[ext_resource type="PackedScene" uid="uid://dy26xc485fhld" path="res://addons/srcoder_fps_controller/player.tscn" id="2_g6cs4"]
+[ext_resource type="PackedScene" uid="uid://xvirvni0l0oy" path="res://addons/srcoder_fps_controller/mouse_lock.tscn" id="3_mgcx6"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mgcx6"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_bj7hy"]
+sky_material = SubResource("ProceduralSkyMaterial_mgcx6")
+
+[sub_resource type="Environment" id="Environment_6yufy"]
+background_mode = 2
+sky = SubResource("Sky_bj7hy")
+
+[node name="sample" type="Node3D" unique_id=2024587451]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=613997423]
+environment = SubResource("Environment_6yufy")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=815550668]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Map" type="Node3D" parent="." unique_id=925193115]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Map" unique_id=2064869014]
+use_collision = true
+size = Vector3(50, 1, 50)
+material = ExtResource("1_114ib")
+
+[node name="Player" parent="." unique_id=1581151528 instance=ExtResource("2_g6cs4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="MouseLock" parent="." unique_id=1194533286 instance=ExtResource("3_mgcx6")]

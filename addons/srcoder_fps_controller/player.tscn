@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dy26xc485fhld"]
+
+[ext_resource type="Script" uid="uid://gttbhl5842ft" path="res://addons/srcoder_fps_controller/assets/scripts/player.gd" id="1_f6swd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t1ug6"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ixvud"]
+material = SubResource("StandardMaterial3D_t1ug6")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ha1jo"]
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_bj7hy"]
+
+[node name="Player" type="CharacterBody3D" unique_id=378155508]
+physics_interpolation_mode = 1
+script = ExtResource("1_f6swd")
+
+[node name="PlayerMesh" type="MeshInstance3D" parent="." unique_id=851675987]
+gi_mode = 0
+mesh = SubResource("CapsuleMesh_ixvud")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1508088400]
+shape = SubResource("CapsuleShape3D_ha1jo")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=763574373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49559, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1792702261]
+attributes = SubResource("CameraAttributesPractical_bj7hy")
