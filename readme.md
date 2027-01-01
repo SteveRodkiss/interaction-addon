@@ -17,19 +17,29 @@ Click the preview to watch the video on YouTube.
 
 ## Install
 
-Copy the `addons/srcoder_interaction_system` folder into the same location in your Godot project (`res://addons/srcoder_interaction_system`). This addon is made up of reusable scenes and scripts; there is no editor plugin that needs to be enabled.
+1. Download `srcoder_interactions_system_addon.zip` from the [GitHub Releases page](https://github.com/SteveRodkiss/interaction-addon/releases).
+2. Extract the ZIP into the root folder of your Godot project. Keep the folder structure from the archive so the addon is at `res://addons/srcoder_interaction_system/`.
+3. Open or return to your project in Godot and let the FileSystem dock finish importing the files.
 
-The included demo is `sample_assets/scenes/sample.tscn`. Open this project in Godot and run it to try the player and interactive door.
+The ZIP contains the addon files and does not need to be enabled as an editor plugin. The repository also contains a sample scene at `sample_assets/scenes/sample.tscn`.
 
 ## Add interactions to your scene
 
-### 1. Add an interactor
+### 1. Add the player and configure its controls
 
-Add a `RayCast3D` to your player, usually as a child of the camera so the ray follows the camera's aim. Attach `addons/srcoder_interaction_system/assets/scripts/interactor_3d.gd` to it, or instance `addons/srcoder_interaction_system/player.tscn`, which already contains a camera and interactor.
+In the Godot FileSystem dock, drag `addons/srcoder_interaction_system/player.tscn` into your scene. This player scene already includes a camera and interaction ray; you do not need to add a separate `RayCast3D`.
 
-The interactor checks for targets in front of the ray. Set its `target_position` to the desired reach distance along local negative Z (the default player scene uses 5 units). Make sure the raycast's **Collide With Areas** option is enabled because interactables are `Area3D` nodes.
+Add these actions in **Project > Project Settings > Input Map** so the included player works:
 
-The interactor script sets its collision mask to **layer 5 only** when it enters the scene tree. Your interactable areas must be on layer 5 for the ray to find them.
+- `up` — for example, **W**
+- `down` — for example, **S**
+- `left` — for example, **A**
+- `right` — for example, **D**
+- `interact` — for example, **E**
+
+The player also jumps with `ui_accept` (commonly **Space** in Godot's default input map). Use your preferred keys if desired, but keep the action names exactly as listed.
+
+The player's interactor ray points along local negative Z and has a default reach of 5 units. Its script sets the collision mask to **layer 5 only**. Make sure the raycast's **Collide With Areas** option is enabled because interactables are `Area3D` nodes.
 
 ### 2. Make an object interactable
 
@@ -61,17 +71,11 @@ func _on_interacted() -> void:
 
 You can also connect the signals in the editor using the **Node > Signals** panel. Keep the interaction area and its collision shape positioned around the part of the object the player should aim at.
 
-### 4. Configure the input action
-
-The interactor listens for the `interact` input action. In your project, open **Project > Project Settings > Input Map**, add an action named `interact`, and assign a key or button. The sample project maps it to **E**.
-
 ## Included scenes
 
 - `addons/srcoder_interaction_system/player.tscn` — a basic `CharacterBody3D` with a camera, movement/look script, and 5-unit interactor ray.
 - `addons/srcoder_interaction_system/mouse_lock.tscn` — captures the mouse on start and toggles mouse capture with **Esc**.
-- `sample_assets/scenes/sample.tscn` — a small playable sample containing the player and an animated door. The door's interactable area connects `interacted` to its `toggle()` method.
-
-The supplied player controller also expects `left`, `right`, `up`, and `down` input actions for movement and uses `ui_accept` to jump. The sample project maps movement to **WASD**; Godot's default `ui_accept` binding commonly uses **Space**. These controls belong to the example player, not the interaction scripts, so configure or replace them to fit your game.
+- `sample_assets/scenes/sample.tscn` — a small sample scene in the repository containing the player and an animated door. The door's interactable area connects `interacted` to its `toggle()` method. This sample scene is not part of the release ZIP.
 
 ## Troubleshooting
 
